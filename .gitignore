@@ -13,3 +13,9 @@ venv/
 
 # Logs
 *.log
+
+# Test files - No subir a repositorio profesional
+test_webpay.py
+
+# Documentación de prueba - No subir a repositorio profesional
+README_WEBPAY.md
