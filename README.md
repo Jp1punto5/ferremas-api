@@ -22,6 +22,10 @@ Contiene:
 - Conversión de divisas USD/CLP
 - Endpoints REST
 - Arquitectura MVC
+- Modelo (módulo `modelo/`) que expone acceso a la Base de Datos SQLite (productos, usuarios, utilidades)
+
+Nota importante: la carpeta `modelo/` contiene la implementación canónica de la lógica de acceso a la base de datos (init_db, database.sql, seed_data.sql, producto_model.py, usuario_model.py, utils.py, conexion.py). Para ejecución en entorno real o pruebas manuales integradas, `ferremas-api` es la fuente de verdad para la BD. Sin embargo, la suite de pruebas automatizadas de `ferremas-mvp` está diseñada para ejecutarse sin levantar `ferremas-api` (usa una base de datos temporal dentro de `ferremas-mvp/test/`).
+
 
 Puerto configurado:
 
@@ -129,7 +133,7 @@ Proyecto Ferremas/
 
 IMPORTANTE:
 
-El repositorio `ferremas-api` debe levantarse primero.
+Para ejecutar la aplicación completa (UI + API) levantar primero `ferremas-api` y luego `ferremas-mvp`. Si solo necesita ejecutar la suite de pruebas de `ferremas-mvp`, no es necesario levantar `ferremas-api`.
 
 ---
 
@@ -186,7 +190,7 @@ al inicio de la terminal.
 Con el entorno virtual activo ejecutar:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 Esto instalará automáticamente todas las librerías necesarias del proyecto.
@@ -254,6 +258,18 @@ http://127.0.0.1:5003/vista/catalogo_p.html
 ```http
 GET /health
 ```
+
+## Endpoints de productos y usuarios (migrados desde ferremas-mvp)
+
+- GET /productos
+- GET /productos/<codigo_producto>
+- GET /productos/categoria/<categoria>
+- POST /login  (body: {"correo": "...", "clave": "..."})
+- POST /registro (body: {"nombre_completo": "...", "correo": "...", "telefono": "...", "password": "..."})
+- POST /actualizar-precios-usd (body: {"tasa_cambio": number})
+- POST /actualizar-precio-usd/<codigo_producto> (body: {"tasa_cambio": number})
+
+Nota: estos endpoints usan el módulo `ferremas-api/modelo/` para acceder a la base de datos. Para ejecución de pruebas automatizadas en `ferremas-mvp`, la suite usa una base de datos temporal y no requiere levantar `ferremas-api`.
 
 Respuesta esperada:
 
